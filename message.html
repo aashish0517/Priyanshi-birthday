@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Special Message 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --pink: #ff6fa8; --purple: #9b5de5; --bg: #0d0d1a; --text: #fff5f9; }
+    body {
+      background: var(--bg);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 30% 60%, rgba(155,93,229,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(255,111,168,0.1) 0%, transparent 60%);
+    }
+
+    /* Envelope animation */
+    .envelope-wrap {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    .envelope {
+      width: 260px; height: 160px;
+      position: relative;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    .env-body {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg, #2a1040, #1a0a30);
+      border: 2px solid rgba(255,111,168,0.5);
+      border-radius: 8px;
+      position: absolute; bottom: 0;
+    }
+    .env-flap {
+      width: 0; height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 90px solid rgba(155,93,229,0.6);
+      position: absolute; top: 0; left: 0;
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 3;
+    }
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+    }
+    .env-lines {
+      position: absolute; bottom: 0; left: 0; right: 0; top: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 0 20px;
+    }
+    .env-line { height: 2px; background: rgba(255,111,168,0.3); border-radius: 2px; width: 100%; }
+
+    .letter {
+      background: linear-gradient(145deg, #1e0e35, #130826);
+      border: 1px solid rgba(255,111,168,0.3);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      max-width: 520px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      box-shadow: 0 0 40px rgba(155,93,229,0.2), 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .letter.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .message-body {
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: #d4c0e8;
+      margin-bottom: 1.5rem;
+    }
+    .message-body em { color: var(--pink); font-style: normal; font-weight: 600; }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--pink);
+      text-align: right;
+    }
+
+    .hint {
+      position: relative; z-index: 2;
+      font-size: 0.85rem; color: #7a6a9a;
+      margin-bottom: 0.8rem;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+    .back-btn {
+      position: relative; z-index: 2;
+      display: inline-block; margin-top: 1.5rem;
+      padding: 0.8rem 2rem;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      font-family: 'Quicksand', sans-serif; font-weight: 700;
+      border-radius: 50px; text-decoration: none; font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(255,111,168,0.4);
+    }
+    .back-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(255,111,168,0.6); }
+
+    /* Sparkle particles */
+    .sparkle { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .sp { position: absolute; border-radius: 50%; animation: twinkle ease-in-out infinite; }
+    @keyframes twinkle {
+      0%,100%{opacity:0;transform:scale(0.5)}
+      50%{opacity:1;transform:scale(1)}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="sparkle" id="sparkle"></div>
+
+  <div class="envelope-wrap" id="envWrap">
+    <p class="hint">💌 Tap the envelope to open!</p>
+    <div class="envelope" id="env" onclick="openLetter()">
+      <div class="env-body">
+        <div class="env-lines">
+          <div class="env-line"></div>
+          <div class="env-line" style="width:70%"></div>
+          <div class="env-line" style="width:50%"></div>
+        </div>
+      </div>
+      <div class="env-flap"></div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <h2>Dear Priyanshi,</h2>
+    <div class="message-body">
+    <p>Happiest birthdayy priyaanshi! Mayy god bless you and have a wonderful day ahead. CAN YOU IMAGINE? YOU HAVE TURNED 18TH WTF CRAZY. Every year since we met I just wait for this fucking day ki yeh aye and I can just make you feel special so bad🤭. As this is your speacial day and you are special for me I am here again to make your day more special by sending my love to you! You are special to me yaar mai terko bolta nhi but I am very proud of you ki kaise itne badiya no. Le aati tu bhai kya ho bolu hats off! Bs vo baat alag h admission Lena baki h mill jayegaa vo bhiii 🧿 I just love our chai and shaam ki gedi ofc school days toh miss karta hu mai daily milna hota tha acha lgta tha everyday was different  I'll be there for you as always. i just love talking to you idk mera mood kaisa bhi ho Tera noti jese hi bajta( alg sound h ) apne app smile aa jati 😋it's just I feel happy Talking to you.aur kuch nahi aa rha lekin haan ek chiz h you are my priority and I AM ALWAYS ALWAYS ALWAYS HERE FOR YOU I am still just on call away until it's the day for the banglore flight still going?mybe🤞🏻. Aaj kal din kafi boring ja rhe h ik but jldi kuch funn hoga and mai toh hu hi entertain ke liye.jld hi hum kl milenge and you'll get your birthday presents idk kaisa lgeha kya reaction hoga but kuch toh acha hi h.I just want you to feel free and safe around me. Ask,do anything you want! I'll be there for you when nobody is around. 🫂 ONCE AGAIN HAPPIEST BIRTHDAY LOVE?</p>
+    </div>
+    <div class="signature">Your's Gori 💖</div>
+    <div style="text-align:center; margin-top:1.5rem;">
+      <a href="index.html" class="back-btn">← Back Home</a>
+    </div>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById('env').classList.add('open');
+      setTimeout(() => {
+        document.getElementById('envWrap').style.display = 'none';
+        document.getElementById('letter').classList.add('visible');
+      }, 700);
+    }
+
+    // Sparkles
+    const sp = document.getElementById('sparkle');
+    const spColors = ['#ff6fa8','#9b5de5','#f7c948','#00c9b1'];
+    for (let i = 0; i < 30; i++) {
+      const d = document.createElement('div');
+      d.className = 'sp';
+      const size = 3 + Math.random() * 5;
+      d.style.width = size + 'px'; d.style.height = size + 'px';
+      d.style.left = Math.random() * 100 + 'vw';
+      d.style.top = Math.random() * 100 + 'vh';
+      d.style.background = spColors[Math.floor(Math.random() * spColors.length)];
+      d.style.animationDuration = (2 + Math.random() * 4) + 's';
+      d.style.animationDelay = (Math.random() * 4) + 's';
+      sp.appendChild(d);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Wish 🥳</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #f7c948; --pink: #ff6fa8; --purple: #9b5de5; --bg: #0d0d1a; --text: #fff5f9;
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+      overflow: hidden;
+    }
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 50%, rgba(247,201,72,0.08) 0%, transparent 70%);
+    }
+
+    .card {
+      position: relative; z-index: 1;
+      background: linear-gradient(145deg, #1a1a30, #0f0f22);
+      border: 1px solid rgba(247,201,72,0.25);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 560px;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(247,201,72,0.1), 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .emoji-burst {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+
+    .wish-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #d4c8e8;
+      margin-bottom: 2rem;
+    }
+
+    .wish-text strong { color: var(--gold); }
+
+    .firework-row {
+      font-size: 2rem;
+      letter-spacing: 0.5rem;
+      margin-bottom: 2rem;
+      animation: sparkle 2s ease-in-out infinite alternate;
+    }
+    @keyframes sparkle {
+      from { opacity: 0.6; transform: scale(0.95); }
+      to   { opacity: 1;   transform: scale(1.05); }
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: linear-gradient(135deg, var(--gold), #ff8c42);
+      color: #1a0a00;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(247,201,72,0.4);
+    }
+    .back-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(247,201,72,0.55); }
+
+    /* Floating hearts */
+    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .heart { position: absolute; bottom: -40px; font-size: 1.5rem; animation: riseUp linear infinite; opacity: 0.7; }
+    @keyframes riseUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <span class="emoji-burst">🥳</span>
+    <h1>Happy Birthday, Priyanshi!</h1>
+
+    <p class="wish-text">
+      On this <strong>special day</strong>, the universe celebrates the day it gained someone truly wonderful — <strong>you!</strong><br><br>
+      May every dream you've tucked away come alive today. May laughter follow you like your shadow, and may every moment be wrapped in <strong>joy, love, and magic</strong>.<br><br>
+      Here's wishing you a birthday filled with cake that never ends, hugs that never fade, and memories that last a <strong>lifetime</strong>. 🌟
+    </p>
+
+    <div class="firework-row">🎆 🎇 ✨ 🎆</div>
+
+    <a href="index.html" class="back-btn">← Back Home</a>
+  </div>
+
+  <script>
+    const hearts = ['❤️','💛','💜','💙','🧡','💚','💖','💗'];
+    const wrap = document.getElementById('hearts');
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (5 + Math.random() * 8) + 's';
+      h.style.animationDelay = (Math.random() * 6) + 's';
+      h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      wrap.appendChild(h);
+    }
+  </script>
+</body>
+</html>
